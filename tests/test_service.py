@@ -1,0 +1,13 @@
+from datetime import datetime
+
+from helpdesk.crm_client import CrmClient, FakeCrm
+from helpdesk.models import Priority, Ticket
+from helpdesk.service import process_ticket
+
+
+def test_happy_path_writes_one_note():
+    api = FakeCrm()
+    ticket = Ticket("T-9", "C-9", "Hello", "Need help", "en", Priority.P3, datetime(2027, 1, 4, 9))
+    decision = process_ticket(ticket, CrmClient(api, sleep=lambda s: None))
+    assert decision.queue == "support-en"
+    assert len(api.notes_for("C-9")) == 1

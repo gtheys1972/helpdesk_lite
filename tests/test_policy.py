@@ -1,0 +1,14 @@
+from datetime import datetime
+
+from helpdesk.models import Priority
+from helpdesk.policy import due_date
+
+
+def test_p1_is_same_day():
+    created = datetime(2027, 1, 6, 9, 0)  # Wednesday
+    assert due_date(created, Priority.P1) == created
+
+
+def test_p3_midweek():
+    created = datetime(2027, 1, 4, 9, 0)  # Monday
+    assert due_date(created, Priority.P3) == datetime(2027, 1, 7, 9, 0)  # Thursday

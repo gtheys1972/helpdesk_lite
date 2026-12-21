@@ -1,0 +1,19 @@
+[project]
+name = "helpdesk-lite"
+version = "0.1.0"
+description = "Small customer-service ticket pipeline (training exercise)"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
