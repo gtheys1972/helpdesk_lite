@@ -23,7 +23,7 @@ def _tags(ticket: Ticket) -> list[str]:
 
 
 def route(ticket: Ticket) -> RoutingDecision:
-    lang = ticket.language.lower()
+    lang = ticket.language[:2].lower() # Use only the first two letters of the language code (to handle cases like 'en-US', 'fr-CA', etc.)
     queue = LANGUAGE_QUEUES.get(lang, DEFAULT_QUEUE)
     return RoutingDecision(queue=queue, due_at=due_date(ticket.created_at, ticket.priority),
                            tags=_tags(ticket))
