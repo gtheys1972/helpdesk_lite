@@ -19,7 +19,7 @@ def add_business_days(start: datetime, days: int) -> datetime:
     added = 0
     while added < days:
         current += timedelta(days=1)
-        if current.weekday() < 6:
+        if current.weekday() < 5:  # Monday=0, Sunday=6
             added += 1
     return current
 
