@@ -15,5 +15,5 @@ def test_happy_path_writes_one_note():
 def test_no_duplicate_notes():
     api = FakeCrm(1)
     ticket = Ticket("T-9", "C-9", "Hello", "Need help", "en", Priority.P3, datetime(2027, 1, 4, 9))
-    decision = process_ticket(ticket, CrmClient(api, sleep=lambda s: None))
+    process_ticket(ticket, CrmClient(api, sleep=lambda s: None)) #avoid creation of local variable 'decision' which is not used
     assert len(api.notes_for("C-9")) == 1
