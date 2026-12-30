@@ -7,13 +7,14 @@ from __future__ import annotations
 
 import time
 import uuid
+from collections.abc import Callable
 
 from helpdesk.ports.crm_api import CrmApi, CrmTimeout
 
 
 class CrmClient:
     def __init__(self, api: CrmApi, max_attempts: int = 3, backoff_seconds: float = 0.2,
-                 sleep=time.sleep):
+                 sleep: Callable[[float], None] = time.sleep):
         self._api = api
         self._max_attempts = max_attempts
         self._backoff = backoff_seconds
