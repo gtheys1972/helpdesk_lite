@@ -4,10 +4,11 @@ The CRM de-duplicates writes that carry the same idempotency key.
 """
 from __future__ import annotations
 
-from helpdesk.ports.crm_api import CrmApi
-
 import time
 import uuid
+
+from helpdesk.ports.crm_api import CrmApi
+
 
 class CrmTimeout(Exception):
     """The CRM did not answer in time. The write MAY or may not have happened."""
