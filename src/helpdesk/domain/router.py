@@ -1,8 +1,8 @@
 """Decide which team queue handles a ticket."""
 from __future__ import annotations
 
-from helpdesk.models import RoutingDecision, Ticket
-from helpdesk.policy import due_date
+from helpdesk.domain.models import RoutingDecision, Ticket
+from helpdesk.domain.policy import due_date
 
 LANGUAGE_QUEUES = {
     "fr": "support-fr",

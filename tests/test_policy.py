@@ -1,7 +1,7 @@
 from datetime import datetime
 
-from helpdesk.models import Priority
-from helpdesk.policy import due_date
+from helpdesk.domain.models import Priority
+from helpdesk.domain.policy import due_date
 
 
 def test_p1_is_same_day():

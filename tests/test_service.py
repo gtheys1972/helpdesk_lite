@@ -1,8 +1,8 @@
 from datetime import datetime
 
-from helpdesk.crm_client import CrmClient, FakeCrm
-from helpdesk.models import Priority, Ticket
-from helpdesk.service import process_ticket
+from helpdesk.adapters.crm_client import CrmClient, FakeCrm
+from helpdesk.domain.models import Priority, Ticket
+from helpdesk.application.service import process_ticket
 
 
 def test_happy_path_writes_one_note():

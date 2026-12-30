@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta
 
-from helpdesk.models import Priority
+from helpdesk.domain.models import Priority
 
 # Business days allowed per priority (P1 = answer the same day).
 SLA_BUSINESS_DAYS = {

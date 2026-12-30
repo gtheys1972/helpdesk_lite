@@ -1,9 +1,9 @@
 """Orchestrates: route the ticket, then log the decision on the customer record."""
 from __future__ import annotations
 
-from helpdesk.crm_client import CrmClient
-from helpdesk.models import RoutingDecision, Ticket
-from helpdesk.router import route
+from helpdesk.adapters.crm_client import CrmClient
+from helpdesk.domain.models import RoutingDecision, Ticket
+from helpdesk.domain.router import route
 
 
 def process_ticket(ticket: Ticket, crm: CrmClient) -> RoutingDecision:
