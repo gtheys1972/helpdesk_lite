@@ -22,7 +22,7 @@ class CrmClient:
 
     def add_note(self, customer_id: str, text: str) -> str:
         last_error: Exception | None = None
-        key = str(uuid.uuid4()) # Generate a unique idempotency key
+        key = str(uuid.uuid4()) # One key per call, so that retries don't create duplicates in the CRM.
         for attempt in range(1, self._max_attempts + 1):
             try:
                 return self._api.add_note(customer_id, text, idempotency_key=key)
