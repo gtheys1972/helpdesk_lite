@@ -6,15 +6,12 @@ from __future__ import annotations
 
 import time
 import uuid
-from typing import Protocol
+
+from helpdesk.ports.crm_api import CrmApi
 
 
 class CrmTimeout(Exception):
     """The CRM did not answer in time. The write MAY or may not have happened."""
-
-
-class CrmApi(Protocol):
-    def add_note(self, customer_id: str, text: str, idempotency_key: str) -> str: ...
 
 
 class CrmClient:

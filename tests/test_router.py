@@ -1,7 +1,7 @@
 from datetime import datetime
 
-from helpdesk.models import Priority, Ticket
-from helpdesk.router import route
+from helpdesk.domain.models import Priority, Ticket
+from helpdesk.domain.router import route
 
 
 def make(language="fr", subject="Question", body="Bonjour", priority=Priority.P3):
