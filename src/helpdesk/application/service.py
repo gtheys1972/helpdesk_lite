@@ -1,7 +1,7 @@
 """Orchestrates: route the ticket, then log the decision on the customer record."""
 from __future__ import annotations
 
-from helpdesk.adapters.crm_client import CrmClient
+from helpdesk.application.crm_client import CrmClient
 from helpdesk.domain.models import RoutingDecision, Ticket
 from helpdesk.domain.router import route
 

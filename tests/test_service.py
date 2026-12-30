@@ -1,6 +1,7 @@
 from datetime import datetime
 
-from helpdesk.adapters.crm_client import CrmClient, FakeCrm
+from helpdesk.adapters.fake_crm import FakeCrm
+from helpdesk.application.crm_client import CrmClient
 from helpdesk.application.service import process_ticket
 from helpdesk.domain.models import Priority, Ticket
 
